@@ -24,6 +24,7 @@ import contextlib
 import html
 import http.server
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -160,7 +161,10 @@ class _Collector(HTMLParser):
         self.urls: list[tuple[int, str, str]] = []
         self.inline_css: list[tuple[int, str]] = []
         self.inline_js: list[tuple[int, str]] = []
+        self.json_ld: list[tuple[int, str]] = []
         self._in: str | None = None
+        self._ld_line: int = 0
+        self._ld_buf: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -175,11 +179,23 @@ class _Collector(HTMLParser):
                 self.urls.append((line, f"<link rel={a.get('rel')}>", a["href"]))
         if a.get("style"):
             self.inline_css.append((line, a["style"]))
-        if tag in ("style", "script"):
-            self._in = tag
+        if tag == "style":
+            self._in = "style"
+        elif tag == "script":
+            stype = (a.get("type") or "").strip().lower()
+            if stype == "application/ld+json":
+                self._in = "jsonld"
+                self._ld_line = line
+                self._ld_buf = []
+            else:
+                self._in = "script"
 
     def handle_endtag(self, tag):
-        if tag == self._in:
+        if tag == "script" and self._in == "jsonld":
+            self.json_ld.append((self._ld_line, "".join(self._ld_buf)))
+            self._ld_buf = []
+            self._in = None
+        elif tag == self._in:
             self._in = None
 
     def handle_data(self, data):
@@ -187,6 +203,8 @@ class _Collector(HTMLParser):
             self.inline_css.append((self.getpos()[0], data))
         elif self._in == "script":
             self.inline_js.append((self.getpos()[0], data))
+        elif self._in == "jsonld":
+            self._ld_buf.append(data)
 
 
 def css_urls(text: str) -> list[str]:
@@ -218,6 +236,11 @@ def origins(public: Path) -> list[str]:
                 for m in SCRIPT_URL.finditer(js):
                     if foreign(m.group(0)[1:]):
                         problems.append(f"{rel}:{line}: inline script references {m.group(0)[1:]}")
+            for line, raw_ld in c.json_ld:
+                try:
+                    json.loads(raw_ld)
+                except json.JSONDecodeError as exc:
+                    problems.append(f"{rel}:{line}: invalid JSON-LD ({exc.msg})")
             for m in TRACKERS.finditer(text):
                 problems.append(f"{rel}: tracker or ad code {m.group(0)!r}")
         elif f.suffix in (".css", ".svg"):
