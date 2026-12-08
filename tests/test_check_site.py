@@ -109,6 +109,18 @@ class OriginTests(unittest.TestCase):
             [],
         )
 
+    def test_valid_jsonld_passes_and_invalid_or_external_src_fails(self):
+        good = (
+            '<script type="application/ld+json">'
+            '{"@context":"https://schema.org","@type":"WebSite","url":"https://hiway.thishw.com/"}'
+            "</script>"
+        )
+        self.assertEqual(self.run_on({"index.html": good}), [])
+        bad_json = '<script type="application/ld+json">fetch("https://evil.example/p")</script>'
+        self.assertTrue(self.run_on({"index.html": bad_json}))
+        bad_src = '<script type="application/ld+json" src="https://evil.example/ld.json"></script>'
+        self.assertTrue(self.run_on({"index.html": bad_src}))
+
     def test_each_kind_of_foreign_load_fails(self):
         cases = {
             "script": '<script src="https://cdn.example.com/x.js"></script>',
