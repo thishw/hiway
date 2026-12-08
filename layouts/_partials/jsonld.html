@@ -1,4 +1,3 @@
-{{- $k := hugo.Data.kit -}}
 {{- $desc := (or .Description .Params.summary site.Params.description) | plainify -}}
 {{- $lang := site.Language.Locale | default site.Language.Lang -}}
 {{- $org := dict "@type" "Organization" "name" "hiway-kit" "url" site.Home.Permalink -}}
@@ -14,20 +13,7 @@
       "inLanguage" $lang
       "publisher" $org
   -}}
-  {{- $app := dict
-      "@context" "https://schema.org"
-      "@type" "SoftwareApplication"
-      "name" "hiway-kit"
-      "applicationCategory" "DeveloperApplication"
-      "operatingSystem" "macOS, Linux"
-      "softwareVersion" $k.version
-      "url" .Permalink
-      "codeRepository" site.Params.repo
-      "description" $desc
-      "inLanguage" $lang
-      "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
-  -}}
-  {{- $blocks = $blocks | append $ws $app -}}
+  {{- $blocks = $blocks | append $ws -}}
 {{- else -}}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "hiway-kit" "item" site.Home.Permalink) -}}
   {{- if and .IsPage (or (eq .Section "blog") (eq .Section "docs")) -}}
