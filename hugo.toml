@@ -20,7 +20,7 @@ enableGitInfo = false
   marketplace = "This-HW/hiway-kit"
 
 [outputs]
-  home = ["html", "llms"]
+  home = ["html", "rss", "llms"]
   section = ["html", "rss"]
   page = ["html"]
 

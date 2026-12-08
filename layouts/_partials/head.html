@@ -19,7 +19,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 (function () {
   try {
@@ -32,6 +34,6 @@
 <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 {{- $css := slice (resources.Get "css/pretendard.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{- with .OutputFormats.Get "rss" }}
+{{- with (.OutputFormats.Get "rss" | default (site.Home.OutputFormats.Get "rss")) }}
 <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="hiway-kit">
 {{- end }}
