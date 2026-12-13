@@ -7,7 +7,7 @@ tags: ["하네스 엔지니어링", "적대적 리뷰", "git worktree", "레이�
 translationKey: harness-engineering-in-practice
 ---
 
-하네스 엔지니어링의 원리는 글로 읽으면 명료하다. 그러나 진짜 시험은 그 원리를 실제로 돌아가는 도구 위에 얹었을 때 시작된다. 이 글은 [하네스/루프 엔지니어링 지형도](https://github.com/This-HW/hiway-kit/blob/main/docs/research/2026-07-harness-loop-engineering.md)에서 정리한 개념들을 우리 프로젝트인 하이웨이 키트(hiway-kit)에 실제로 적용하며 겪은 기록이다. 그리고 두 번의 적대적 리뷰가 우리가 "고쳤다고 믿은" 결함이 실제로는 남아 있었음을 어떻게 밝혀냈는지에 대한 이야기다.
+하네스 엔지니어링의 원리는 글로 읽으면 명료하다. 그러나 진짜 시험은 그 원리를 실제로 돌아가는 도구 위에 얹었을 때 시작된다. 이 글은 [하네스/루프 엔지니어링 지형도](https://github.com/This-HW/hiway-kit/blob/main/docs/research/2026-07-harness-loop-engineering.md)에서 정리한 개념들을 우리 프로젝트(hiway-kit)에 실제로 적용하며 겪은 기록이다. 그리고 두 번의 적대적 리뷰가 우리가 "고쳤다고 믿은" 결함이 실제로는 남아 있었음을 어떻게 밝혀냈는지에 대한 이야기다.
 
 > **핵심 요약**
 >

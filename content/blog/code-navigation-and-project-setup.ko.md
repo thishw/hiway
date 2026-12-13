@@ -1,5 +1,5 @@
 ---
-title: "하이웨이 키트(hiway-kit)의 코드 탐색과 프로젝트 설정"
+title: "hiway-kit의 코드 탐색과 프로젝트 설정"
 date: 2026-11-18
 description: "Oh My OpenAgent 시험에서 hiway-kit에 반영한 기능과 C/C++ 코드 탐색 및 프로젝트 설정 개선 계획입니다."
 tags: ["코드 탐색", "릴리스 노트"]
