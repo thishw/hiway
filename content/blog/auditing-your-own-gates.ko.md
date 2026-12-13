@@ -48,7 +48,7 @@ translationKey: auditing-your-own-gates
 
 ## 3. 막겠다고 만든 문이 열려 있었다
 
-보안 쪽에서 리뷰어가 찾은 건 더 직접적이었다. 시크릿 파일(`.env`, SSH 키 등)의 편집을 차단하는 훅(`protect-sensitive`)이 있었다. 그 훅의 매처는 편집·읽기 도구 이름을 나열한 목록이었는데, 거기에 `MultiEdit`와 `NotebookEdit`가 빠져 있었다. Claude Code의 훅 매처는 이런 이름 목록을 **정확한 이름으로** 매칭한다 — `MultiEdit`는 `Edit`에 안 걸린다.
+보안 쪽에서 리뷰어가 찾은 건 더 직접적이었다. 시크릿 파일(`.env`, SSH 키 등)의 편집을 차단하는 훅(`protect-sensitive`)이 있었다. 그 훅의 매처는 편집·읽기 도구 이름을 나열한 목록이었는데, 거기에 `MultiEdit`와 `NotebookEdit`가 빠져 있었다. 클로드 코드(Claude Code)의 훅 매처는 이런 이름 목록을 **정확한 이름으로** 매칭한다 — `MultiEdit`는 `Edit`에 안 걸린다.
 
 즉 `MultiEdit(".env")` 한 번이면 시크릿 차단이 통째로 우회됐다. 문을 잠갔는데 옆에 잠그지 않은 문이 하나 더 있었던 것이다. 매처에 `MultiEdit|NotebookEdit`를 추가하고, 노트북이 쓰는 다른 경로 필드(`notebook_path`)까지 검사하도록 고쳤다. 그리고 이 훅이 "커밋의 시크릿을 막는다"던 문서 주장도 정정했다 — 실제로는 경로 기반이고 Bash·commit은 안 잡는다(그건 gitleaks의 몫이다). **도구가 실제로 하는 것과 문서가 약속하는 것의 간극**도 결함이다.
 
@@ -99,5 +99,5 @@ translationKey: auditing-your-own-gates
 - **항목 통과 명령 이름이 바뀌었다.** v5.0.1에서 `checklist pass`가 `checklist complete`로 바뀌었다(옛 이름은 별칭으로 받는다). `status`·`verify` 명령과 `passes` 필드는 그대로다.
 - **checklist 도구 위치가 바뀌었다.** v5.2.0에서 `checklist.py`가 `hooks/`에서 [`plugins/common/tools/`](https://github.com/This-HW/hiway-kit/blob/main/plugins/common/tools/checklist.py)로 옮겨졌다. helper 부재 시 fail-closed 동작은 그대로다.
 - **에이전트 수가 크게 줄었다.** v5.0.0에서 킷의 에이전트를 절반 이하로 정리했다. 3번 리뷰어가 맡았던 "에이전트 정의 전체"는 지금보다 훨씬 큰 집합이었다.
-- **`protect-sensitive`의 범위를 더 정확히 적는다.** 현재 매처는 [`Edit|MultiEdit|Write|NotebookEdit|Read`](https://github.com/This-HW/hiway-kit/blob/main/plugins/common/hooks/hooks.json)이고, 경로 기반 차단에 더해 env 템플릿(`.env.example` 등) 쓰기에만 best-effort 내용 스캔을 한다. Codex용 배포본에는 이 훅을 싣지 않는다 — 실측에서 차단이 명령을 멈추지 못했기 때문이다.
+- **`protect-sensitive`의 범위를 더 정확히 적는다.** 현재 매처는 [`Edit|MultiEdit|Write|NotebookEdit|Read`](https://github.com/This-HW/hiway-kit/blob/main/plugins/common/hooks/hooks.json)이고, 경로 기반 차단에 더해 env 템플릿(`.env.example` 등) 쓰기에만 best-effort 내용 스캔을 한다. 코덱스(Codex)용 배포본에는 이 훅을 싣지 않는다 — 실측에서 차단이 명령을 멈추지 못했기 때문이다.
 - **`verify-done.sh`는 킷 레포 자신의 게이트다.** 배포물에 실리지 않는다. 이 글의 게이트 수정은 킷 개발 과정을 지키는 것이고, 소비자 프로젝트에 실리는 것은 checklist 도구와 훅이다.

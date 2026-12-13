@@ -1,12 +1,13 @@
 ---
 title: "시작하기"
-description: "플러그인을 설치하고, 작업 크기에 맞는 만큼만 절차를 태웁니다."
+description: "하이웨이 키트(hiway-kit)를 설치하고, 작업 크기에 맞는 만큼만 절차를 태웁니다."
+publishDate: 2026-10-02
 weight: 1
 ---
 
 ## 설치 전에
 
-[Claude Code CLI](https://code.claude.com)가 필요합니다(`claude --version`). 킷의 훅(레포 마켓플레이스 설치에만 있음, 아래 참고)은 이 머신의 `python3` 3.9 이상에서 돕니다. macOS 시스템 Python도 해당합니다. 더 낮은 버전이면 훅이 아무 일도 하지 않고, 세션이 한 번 경고합니다.
+[클로드 코드(Claude Code) CLI](https://code.claude.com)가 필요합니다(`claude --version`). 킷의 훅(레포 마켓플레이스 설치에만 있음, 아래 참고)은 이 머신의 `python3` 3.9 이상에서 돕니다. macOS 시스템 Python도 해당합니다. 더 낮은 버전이면 훅이 아무 일도 하지 않고, 세션이 한 번 경고합니다.
 
 ## Claude Code에 설치
 
@@ -57,7 +58,7 @@ weight: 1
 
 자주 쓰게 될 다른 스킬: 현재 변경분에 린트·적대적 리뷰·(민감한 파일이 바뀌었으면) 보안 점검을 거는 `/review`, 에러나 트레이스백을 들고 가는 `/debug`, 테스트를 돌리고 실패를 고치는 `/test`. 이것들이 기대는 생각은 [개념](/ko/docs/concepts/)에서 설명합니다.
 
-## Codex {#codex}
+## 코덱스(Codex) {#codex}
 
 GitHub 저장소를 플러그인 마켓플레이스로 추가합니다.
 
@@ -80,7 +81,7 @@ codex plugin remove hiway-kit@hiway-kit-marketplace
 codex plugin marketplace remove hiway-kit-marketplace
 ```
 
-## Antigravity {#antigravity}
+## 안티그래비티(Antigravity) {#antigravity}
 
 GitHub 저장소에서 바로 설치하거나(`agy`가 저장소 안의 `plugins/common`을 찾습니다), 로컬 클론을 검증한 뒤 설치합니다.
 

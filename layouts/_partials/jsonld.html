@@ -28,10 +28,11 @@
   {{- end -}}
   {{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
 
-  {{- if and .IsPage (eq .Section "blog") -}}
-    {{- $bp := dict
+  {{- if and .IsPage (in (slice "blog" "docs") .Section) -}}
+    {{- $isBlog := eq .Section "blog" -}}
+    {{- $article := dict
         "@context" "https://schema.org"
-        "@type" "BlogPosting"
+        "@type" (cond $isBlog "BlogPosting" "TechArticle")
         "headline" .Title
         "description" $desc
         "inLanguage" $lang
@@ -40,29 +41,26 @@
         "author" $org
         "publisher" $org
     -}}
-    {{- if not .Date.IsZero -}}
-      {{- $bp = merge $bp (dict "datePublished" (.Date.Format "2006-01-02")) -}}
+    {{- $published := cond $isBlog .Date .PublishDate -}}
+    {{- if not $published.IsZero -}}
+      {{- $article = merge $article (dict "datePublished" ($published.Format "2006-01-02")) -}}
     {{- end -}}
-    {{- if not .Lastmod.IsZero -}}
-      {{- $bp = merge $bp (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+    {{- if $isBlog -}}
+      {{- if not .Lastmod.IsZero -}}
+        {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+      {{- end -}}
+      {{- with .Params.tags -}}
+        {{- $article = merge $article (dict "keywords" (delimit . ", ")) -}}
+      {{- end -}}
     {{- end -}}
-    {{- with .Params.tags -}}
-      {{- $bp = merge $bp (dict "keywords" (delimit . ", ")) -}}
+    {{- with .Params.image -}}
+      {{- with $.Resources.Get . -}}
+        {{- if eq .ResourceType "image" -}}
+          {{- $article = merge $article (dict "image" .Permalink) -}}
+        {{- end -}}
+      {{- end -}}
     {{- end -}}
-    {{- $blocks = $blocks | append $bp $bc -}}
-  {{- else if and .IsPage (eq .Section "docs") -}}
-    {{- $ta := dict
-        "@context" "https://schema.org"
-        "@type" "TechArticle"
-        "headline" .Title
-        "description" $desc
-        "inLanguage" $lang
-        "mainEntityOfPage" .Permalink
-        "url" .Permalink
-        "author" $org
-        "publisher" $org
-    -}}
-    {{- $blocks = $blocks | append $ta $bc -}}
+    {{- $blocks = $blocks | append $article $bc -}}
   {{- else -}}
     {{- $wpType := cond .IsSection "CollectionPage" "WebPage" -}}
     {{- $wp := dict

@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $title := cond .IsHome (printf "hiway-kit — %s" (T "tagline")) (printf "%s — hiway-kit" .Title) }}
+{{- $title := printf "%s — hiway-kit" .Title }}
+{{- if .IsHome }}{{ $title = .Params.hero.headline }}{{ end }}
 <title>{{ $title }}</title>
 {{- $desc := or .Description .Params.summary site.Params.description }}
 <meta name="description" content="{{ $desc | plainify }}">

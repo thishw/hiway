@@ -1,7 +1,6 @@
 skip = "Skip to content"
 nav_main = "Main"
 theme_toggle = "Switch between light and dark theme"
-tagline = "plan first, finish on an exit code"
 install_commands = "Install commands for Claude Code"
 harness = "Harness"
 ships_counts = "The latest repository release, {{ .version }}, ships {{ .agents }} agents, {{ .skills }} skills and {{ .rules }} rules."

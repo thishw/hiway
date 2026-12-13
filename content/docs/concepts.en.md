@@ -1,6 +1,7 @@
 ---
 title: "Concepts"
 description: "The ideas the kit is built on, and where each one lives in the plugin."
+publishDate: 2026-10-02
 weight: 2
 ---
 

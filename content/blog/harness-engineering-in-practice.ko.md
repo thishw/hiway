@@ -2,12 +2,12 @@
 title: "하네스를 실전에 적용하다: 병렬 에이전트 툴킷의 git 격리를 두 번의 적대적 리뷰로 다듬은 기록"
 date: 2026-07-02
 lastmod: 2026-10-02
-description: "'Agent = Model + Harness' 이론을 실제 Claude Code 툴킷에 적용한 케이스 스터디. 병렬 작업의 레이스 컨디션을 잡고, 두 번째 적대적 리뷰가 첫 리뷰에서 놓친 검증 우회를 어떻게 찾아냈는지 기록한다."
+description: "'Agent = Model + Harness' 이론을 실제 클로드 코드(Claude Code) 툴킷에 적용한 케이스 스터디. 병렬 작업의 레이스 컨디션을 잡고, 두 번째 적대적 리뷰가 첫 리뷰에서 놓친 검증 우회를 어떻게 찾아냈는지 기록한다."
 tags: ["하네스 엔지니어링", "적대적 리뷰", "git worktree", "레이스 컨디션", "검증 게이트"]
 translationKey: harness-engineering-in-practice
 ---
 
-하네스 엔지니어링의 원리는 글로 읽으면 명료하다. 그러나 진짜 시험은 그 원리를 실제로 돌아가는 도구 위에 얹었을 때 시작된다. 이 글은 [하네스/루프 엔지니어링 지형도](https://github.com/This-HW/hiway-kit/blob/main/docs/research/2026-07-harness-loop-engineering.md)에서 정리한 개념들을 우리 프로젝트(hiway-kit)에 실제로 적용하며 겪은 기록이다. 그리고 두 번의 적대적 리뷰가 우리가 "고쳤다고 믿은" 결함이 실제로는 남아 있었음을 어떻게 밝혀냈는지에 대한 이야기다.
+하네스 엔지니어링의 원리는 글로 읽으면 명료하다. 그러나 진짜 시험은 그 원리를 실제로 돌아가는 도구 위에 얹었을 때 시작된다. 이 글은 [하네스/루프 엔지니어링 지형도](https://github.com/This-HW/hiway-kit/blob/main/docs/research/2026-07-harness-loop-engineering.md)에서 정리한 개념들을 우리 프로젝트인 하이웨이 키트(hiway-kit)에 실제로 적용하며 겪은 기록이다. 그리고 두 번의 적대적 리뷰가 우리가 "고쳤다고 믿은" 결함이 실제로는 남아 있었음을 어떻게 밝혀냈는지에 대한 이야기다.
 
 > **핵심 요약**
 >

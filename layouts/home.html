@@ -6,7 +6,7 @@
 
 <section class="hero wrap" aria-labelledby="hero-title">
   <h1 id="hero-title">{{ $p.hero.headline }}</h1>
-  <p class="lede">{{ $p.hero.lede }}</p>
+  <p class="lede"><strong>{{ $p.hero.slogan }}</strong> {{ $p.hero.lede }}</p>
   <div class="actions">
     <a class="button" href="#install">{{ $p.hero.primary }}</a>
     {{- with $gs }}<a class="textlink" href="{{ .RelPermalink }}">{{ $p.hero.secondary }}</a>{{ end }}
