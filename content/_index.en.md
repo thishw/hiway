@@ -3,7 +3,8 @@ title: "hiway-kit"
 description: "hiway-kit is a plugin of agents, skills and rules for coding agents. It plans before it builds, reviews adversarially, and treats done as the output of a command."
 
 hero:
-  headline: "Done is an exit code, not a claim."
+  headline: "hiway-kit — A workflow plugin for coding agents"
+  slogan: "Done is an exit code, not a claim."
   lede: "hiway-kit is a plugin of agents, skills and rules for Claude Code, Codex and Antigravity. Larger work goes through a plan before any code, and a task counts as finished only when the command that checks it exits 0."
   primary: "Install for Claude Code"
   secondary: "Read the getting-started guide"

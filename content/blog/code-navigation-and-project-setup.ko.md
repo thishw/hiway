@@ -6,7 +6,7 @@ tags: ["코드 탐색", "릴리스 노트"]
 translationKey: code-navigation-and-project-setup
 ---
 
-Oh My OpenAgent(OMO)를 시험해 hiway-kit에 적용할 코드 탐색 기능을 골랐습니다. 11월 18일 기준 저장소 릴리스인 v5.7.1의 `code-intel`은 설치된 ast-grep으로 코드 구조를 검색하고, 규칙이 의도대로 매치되는지 확인하고, 변경을 미리 보여줍니다. 지원하는 언어 서버를 필요할 때 호출할 수도 있습니다. `session-history`는 지정한 로컬 Codex·Claude Code 세션 로그에서 이전 결정을 찾습니다.
+Oh My OpenAgent(OMO)를 시험해 hiway-kit에 적용할 코드 탐색 기능을 골랐습니다. 11월 18일 기준 저장소 릴리스인 v5.7.1의 `code-intel`은 설치된 ast-grep으로 코드 구조를 검색하고, 규칙이 의도대로 매치되는지 확인하고, 변경을 미리 보여줍니다. 지원하는 언어 서버를 필요할 때 호출할 수도 있습니다. `session-history`는 지정한 로컬 코덱스(Codex)와 클로드 코드(Claude Code)의 세션 로그에서 이전 결정을 찾습니다.
 
 ## v5.8.0에 예정된 변경
 

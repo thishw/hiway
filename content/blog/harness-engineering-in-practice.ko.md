@@ -2,7 +2,7 @@
 title: "하네스를 실전에 적용하다: 병렬 에이전트 툴킷의 git 격리를 두 번의 적대적 리뷰로 다듬은 기록"
 date: 2026-07-02
 lastmod: 2026-10-02
-description: "'Agent = Model + Harness' 이론을 실제 Claude Code 툴킷에 적용한 케이스 스터디. 병렬 작업의 레이스 컨디션을 잡고, 두 번째 적대적 리뷰가 첫 리뷰에서 놓친 검증 우회를 어떻게 찾아냈는지 기록한다."
+description: "'Agent = Model + Harness' 이론을 실제 클로드 코드(Claude Code) 툴킷에 적용한 케이스 스터디. 병렬 작업의 레이스 컨디션을 잡고, 두 번째 적대적 리뷰가 첫 리뷰에서 놓친 검증 우회를 어떻게 찾아냈는지 기록한다."
 tags: ["하네스 엔지니어링", "적대적 리뷰", "git worktree", "레이스 컨디션", "검증 게이트"]
 translationKey: harness-engineering-in-practice
 ---
