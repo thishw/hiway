@@ -55,23 +55,27 @@
     -}}
     {{- $published := cond $isBlog .Date .PublishDate -}}
     {{- if not $published.IsZero -}}
-      {{- $article = merge $article (dict "datePublished" ($published.Format "2006-01-02")) -}}
+      {{- $article = merge $article (dict "datePublished" ($published.Format "2006-01-02T15:04:05-07:00")) -}}
     {{- end -}}
     {{- if not .Lastmod.IsZero -}}
-      {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+      {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) -}}
     {{- end -}}
     {{- if $isBlog -}}
       {{- with .Params.tags -}}
         {{- $article = merge $article (dict "keywords" (delimit . ", ")) -}}
       {{- end -}}
     {{- end -}}
+    {{- /* image: the page's own image resource if it names one, otherwise the share card the
+           page already shows in og:image (head.html) — never an image the page does not use. */ -}}
+    {{- $img := dict "@type" "ImageObject" "url" (printf "og/hiway-kit-%s.png" site.Language.Lang | absURL) "width" 1200 "height" 630 -}}
     {{- with .Params.image -}}
       {{- with $.Resources.Get . -}}
         {{- if eq .ResourceType "image" -}}
-          {{- $article = merge $article (dict "image" .Permalink) -}}
+          {{- $img = dict "@type" "ImageObject" "url" .Permalink "width" .Width "height" .Height -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}
+    {{- $article = merge $article (dict "image" $img) -}}
     {{- $blocks = $blocks | append $article $bc -}}
   {{- else -}}
     {{- $wpType := cond .IsSection "CollectionPage" "WebPage" -}}
