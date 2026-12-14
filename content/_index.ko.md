@@ -2,10 +2,13 @@
 title: "hiway-kit"
 description: "hiway-kit은 코딩 에이전트를 위한 에이전트·스킬·규칙 플러그인이다. 짜기 전에 계획하고, 적대적으로 리뷰하고, 완료를 명령의 출력으로 판정한다."
 
+seo:
+  description: "hiway-kit은 코딩 에이전트용 에이전트·스킬·규칙 플러그인이다. 짜기 전에 계획하고, 완료를 명령의 출력으로 판정한다."
+
 hero:
   headline: "hiway-kit — 코딩 에이전트용 워크플로 플러그인"
   slogan: "완료는 주장이 아니라 종료 코드다."
-  lede: "클로드 코드(Claude Code), 코덱스(Codex), 안티그래비티(Antigravity)에서 쓰는 에이전트·스킬·규칙 플러그인입니다. 큰 작업은 코드보다 계획을 먼저 거치고, 태스크는 그것을 확인하는 명령이 0으로 끝나야 완료로 칩니다."
+  lede: "hiway-kit은 클로드 코드(Claude Code), 코덱스(Codex), 안티그래비티(Antigravity)에서 쓰는 에이전트·스킬·규칙 플러그인입니다. 큰 작업은 코드보다 계획을 먼저 거치고, 태스크는 그것을 확인하는 명령이 0으로 끝나야 완료로 칩니다."
   primary: "Claude Code에 설치"
   secondary: "시작하기 문서 읽기"
 

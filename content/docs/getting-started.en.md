@@ -2,6 +2,7 @@
 title: "Getting started"
 description: "Install the plugin, then let the size of the task decide how much process it gets."
 publishDate: 2026-10-02
+lastmod: 2026-11-22
 weight: 1
 ---
 

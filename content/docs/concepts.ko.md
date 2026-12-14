@@ -2,6 +2,7 @@
 title: "개념"
 description: "킷이 기대는 생각들, 그리고 각각이 플러그인 어디에 있는지."
 publishDate: 2026-10-02
+lastmod: 2026-11-21
 weight: 2
 ---
 
