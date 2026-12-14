@@ -106,7 +106,7 @@ worktree 격리는 각 에이전트가 *작업하는 동안* 파일을 분리해
 ## 참고 자료
 
 - [하네스 & 루프 엔지니어링: 2026 중반 지형도](https://github.com/This-HW/hiway-kit/blob/main/docs/research/2026-07-harness-loop-engineering.md): 이 글의 개념적 토대 (리서치 노트)
-- [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents): Anthropic Engineering
+- [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents): Anthropic Engineering
 - [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html): Birgitta Böckeler (feedforward/feedback 프레임)
 - [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey): Mitchell Hashimoto
 
