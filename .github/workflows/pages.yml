@@ -73,6 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read # the IndexNow step checks out scripts/ and static/
       pages: write
       id-token: write
     environment:
@@ -82,3 +83,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5
+      # Tell IndexNow (Bing, Yandex and the other participating engines) about every URL in the live sitemap. The key is
+      # the public static/<key>.txt. A failure here is logged with its HTTP status and never
+      # fails the deploy: the site is already live.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: |
+            scripts
+            static
+      - name: Submit the sitemap's URLs to IndexNow
+        continue-on-error: true
+        run: python3 scripts/indexnow.py --sitemap https://hiway.thishw.com/sitemap.xml

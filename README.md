@@ -18,6 +18,7 @@ Policies: no trackers, no external font CDNs, no ads. AI crawlers allowed.
 | `static/` | `robots.txt`, favicon, self-hosted fonts with their OFL licence files |
 | `scripts/fetch-kit-facts.py` | Writes `data/kit.json` from the latest hiway-kit release tag |
 | `scripts/check_site.py` | `hand-numbers`, `origins` and `overflow` checks used by CI |
+| `scripts/indexnow.py` | After each deploy, submits every URL of the live sitemap to IndexNow with the public key file `static/<key>.txt` (`--dry-run` prints the payload) |
 | `scripts/og-card.html`, `scripts/og-card.sh` | Source and renderer of the 1200×630 share cards in `static/og/` (`CHROME=… scripts/og-card.sh`) |
 | `.htmltest.yml` | Internal link check over `public/` |
 | `.github/workflows/` | `pages.yml` deploys; `check.yml` is the pull-request gate |
