@@ -9,6 +9,9 @@ defaultContentLanguageInSubdir = false
 enableRobotsTXT = false          # static/robots.txt is the source
 disableKinds = ["taxonomy", "term"]
 enableGitInfo = false
+# Front matter dates carry no time. They are read as midnight in the author's time zone
+# (Korea), so structured data and feeds print a full ISO 8601 time with +09:00.
+timeZone = "Asia/Seoul"
 
 # Every count and version on this site is read from data/kit.json, which
 # scripts/fetch-kit-facts.py generates from the latest hiway-kit release tag.
