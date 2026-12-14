@@ -8,7 +8,7 @@ weight: 1
 
 ## Before you install
 
-You need the [Claude Code CLI](https://code.claude.com) (`claude --version`). The kit's hooks (repository-marketplace install only, see below) run on your machine's `python3`, version 3.9 or newer; the macOS system Python qualifies. On an older interpreter the hooks do nothing and the session warns you once.
+You need the [Claude Code CLI](https://claude.com/product/claude-code) (`claude --version`). The kit's hooks (repository-marketplace install only, see below) run on your machine's `python3`, version 3.9 or newer; the macOS system Python qualifies. On an older interpreter the hooks do nothing and the session warns you once.
 
 ## Install in Claude Code
 

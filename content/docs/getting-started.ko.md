@@ -8,7 +8,7 @@ weight: 1
 
 ## 설치 전에
 
-[클로드 코드(Claude Code) CLI](https://code.claude.com)가 필요합니다(`claude --version`). 킷의 훅(레포 마켓플레이스 설치에만 있음, 아래 참고)은 이 머신의 `python3` 3.9 이상에서 돕니다. macOS 시스템 Python도 해당합니다. 더 낮은 버전이면 훅이 아무 일도 하지 않고, 세션이 한 번 경고합니다.
+[클로드 코드(Claude Code) CLI](https://claude.com/product/claude-code)가 필요합니다(`claude --version`). 킷의 훅(레포 마켓플레이스 설치에만 있음, 아래 참고)은 이 머신의 `python3` 3.9 이상에서 돕니다. macOS 시스템 Python도 해당합니다. 더 낮은 버전이면 훅이 아무 일도 하지 않고, 세션이 한 번 경고합니다.
 
 ## Claude Code에 설치
 

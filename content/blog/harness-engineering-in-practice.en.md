@@ -108,7 +108,7 @@ We didn't wait for a stronger model. We **designed, verified, and refined the lo
 ## References
 
 - [Harness & Loop Engineering: the mid-2026 landscape](https://github.com/This-HW/hiway-kit/blob/main/docs/research/2026-07-harness-loop-engineering.md) — the conceptual groundwork for this post (research note, in Korean)
-- [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) — Anthropic Engineering
+- [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) — Anthropic Engineering
 - [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html) — Birgitta Böckeler (the feedforward/feedback framing)
 - [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) — Mitchell Hashimoto
 
