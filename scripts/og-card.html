@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Source of static/og/hiway-kit-{en,ko}.png (1200×630 share cards). Regenerate with
+     scripts/og-card.sh. Text comes from the home page copy; keep counts and versions out. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; box-sizing: border-box; padding: 72px 84px; background: #f3f5f4; color: #15202a;
+  font-family: "Instrument Sans", "Pretendard Variable", "Apple SD Gothic Neo", sans-serif; display: flex; flex-direction: column; }
+.word { display: flex; align-items: center; gap: 18px; font-size: 44px; font-weight: 650; letter-spacing: -0.01em; }
+.word svg { width: 64px; height: 64px; color: #15202a; }
+h1 { font-family: "Newsreader", "Pretendard Variable", "Apple SD Gothic Neo", serif; font-weight: 500; font-size: 76px; line-height: 1.08; letter-spacing: -0.015em; margin: 56px 0 0; max-width: 1000px; }
+:lang(ko) h1 { font-family: "Pretendard Variable", "Apple SD Gothic Neo", sans-serif; font-weight: 650; font-size: 68px; line-height: 1.2; letter-spacing: -0.02em; }
+.slogan { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 30px; color: #3a4651; }
+.slogan code { font-family: "JetBrains Mono", monospace; font-size: 24px; color: #2c7a4b; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(90deg, #15202a 0 62%, #b7791f 62% 66%, #2c7a4b 66%); }
+</style>
+</head>
+<body>
+<div class="word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15h20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><rect x="7" y="5" width="2.5" height="15" rx="1" fill="currentColor"/><rect x="14.5" y="5" width="2.5" height="15" rx="1" fill="#b7791f"/></svg>hiway-kit</div>
+<h1 id="h"></h1>
+<div class="slogan"><span id="s"></span><code>hiway.thishw.com</code></div>
+<div class="bar"></div>
+<script>
+var copy = {
+  en: { h: "A workflow plugin for coding agents", s: "Done is an exit code, not a claim." },
+  ko: { h: "코딩 에이전트용 워크플로 플러그인", s: "완료는 주장이 아니라 종료 코드다." }
+};
+var lang = (location.hash.slice(1) || "en"), c = copy[lang] || copy.en;
+document.documentElement.lang = lang;
+document.getElementById("h").textContent = c.h;
+document.getElementById("s").textContent = c.s;
+</script>
+</body>
+</html>

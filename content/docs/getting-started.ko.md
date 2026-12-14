@@ -2,6 +2,7 @@
 title: "시작하기"
 description: "hiway-kit을 설치하고, 작업 크기에 맞는 만큼만 절차를 태웁니다."
 publishDate: 2026-10-02
+lastmod: 2026-12-13
 weight: 1
 ---
 

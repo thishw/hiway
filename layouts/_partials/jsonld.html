@@ -1,19 +1,30 @@
 {{- $desc := (or .Description .Params.summary site.Params.description) | plainify -}}
 {{- $lang := site.Language.Locale | default site.Language.Lang -}}
-{{- $org := dict "@type" "Organization" "name" "hiway-kit" "url" site.Home.Permalink -}}
+{{- /* Entities carry stable @ids — one Organization for the site, one WebSite per language
+       home — so every page's markup points at the same nodes instead of repeating loose copies. */ -}}
+{{- $root := "/" | absURL -}}
+{{- $orgID := printf "%s#organization" $root -}}
+{{- $siteID := printf "%s#website" site.Home.Permalink -}}
+{{- $org := dict "@type" "Organization" "@id" $orgID "name" "hiway-kit" "url" $root
+    "logo" (dict "@type" "ImageObject" "url" ("apple-touch-icon.png" | absURL) "width" 180 "height" 180)
+    "sameAs" (slice site.Params.repo) -}}
+{{- $orgRef := dict "@id" $orgID -}}
 {{- $blocks := slice -}}
 
-{{- if .IsHome -}}
+{{- if eq .Kind "404" -}}
+  {{- /* not indexed: no structured data */ -}}
+{{- else if .IsHome -}}
   {{- $ws := dict
       "@context" "https://schema.org"
       "@type" "WebSite"
+      "@id" $siteID
       "name" "hiway-kit"
       "url" .Permalink
       "description" $desc
       "inLanguage" $lang
-      "publisher" $org
+      "publisher" $orgRef
   -}}
-  {{- $blocks = $blocks | append $ws -}}
+  {{- $blocks = $blocks | append $ws (merge $org (dict "@context" "https://schema.org")) -}}
 {{- else -}}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "hiway-kit" "item" site.Home.Permalink) -}}
   {{- if and .IsPage (or (eq .Section "blog") (eq .Section "docs")) -}}
@@ -39,16 +50,17 @@
         "mainEntityOfPage" .Permalink
         "url" .Permalink
         "author" $org
-        "publisher" $org
+        "publisher" $orgRef
+        "isPartOf" (dict "@id" $siteID)
     -}}
     {{- $published := cond $isBlog .Date .PublishDate -}}
     {{- if not $published.IsZero -}}
       {{- $article = merge $article (dict "datePublished" ($published.Format "2006-01-02")) -}}
     {{- end -}}
+    {{- if not .Lastmod.IsZero -}}
+      {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+    {{- end -}}
     {{- if $isBlog -}}
-      {{- if not .Lastmod.IsZero -}}
-        {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
-      {{- end -}}
       {{- with .Params.tags -}}
         {{- $article = merge $article (dict "keywords" (delimit . ", ")) -}}
       {{- end -}}
@@ -70,7 +82,7 @@
         "description" $desc
         "inLanguage" $lang
         "url" .Permalink
-        "isPartOf" (dict "@type" "WebSite" "name" "hiway-kit" "url" site.Home.Permalink)
+        "isPartOf" (dict "@id" $siteID)
     -}}
     {{- $blocks = $blocks | append $wp $bc -}}
   {{- end -}}

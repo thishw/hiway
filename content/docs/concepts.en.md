@@ -2,6 +2,7 @@
 title: "Concepts"
 description: "The ideas the kit is built on, and where each one lives in the plugin."
 publishDate: 2026-10-02
+lastmod: 2026-11-21
 weight: 2
 ---
 

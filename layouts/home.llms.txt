@@ -3,27 +3,31 @@
 
 > {{ site.Params.description }}
 
-hiway-kit {{ $k.version }} ({{ $k.source.tag }}, {{ $k.source.date }}) ships {{ $k.counts.agents }} agents, {{ $k.counts.skills }} skills and {{ $k.counts.rules }} rules for Claude Code, Codex and Antigravity. Source: {{ site.Params.repo }}
+{{ T "llms_ships" (dict "version" $k.version "tag" $k.source.tag "date" $k.source.date "agents" $k.counts.agents "skills" $k.counts.skills "rules" $k.counts.rules "repo" site.Params.repo) }}
 
-Install in Claude Code (pick one):
+{{ T "llms_install" }}
 
     /plugin install hiway-kit@anthropic-plugin-directory
 
-or, tracking the repository's main branch:
+{{ T "llms_install_main" }}
 
     /plugin marketplace add {{ site.Params.marketplace }}
     /plugin install hiway-kit@hiway-kit
 
-The directory install is a reduced edition: no hooks (no rule injection, sensitive-path guard, auto-format or stop-time checks), no Python tools, no code-intel, session-history or harness-export skills, and file-changing agents without worktree isolation; until a newer version passes the directory's review it keeps serving an older one. The repository marketplace install is the full kit.
+{{ T "llms_directory" }}
 
-## Docs
+## {{ T "docs" }}
 {{ range (site.GetPage "/docs").Pages.ByWeight }}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
 {{- end }}
-- [Changelog]({{ (site.GetPage "/changelog").Permalink }})
-- [Privacy policy]({{ (site.GetPage "/privacy").Permalink }})
+{{- with site.GetPage "/changelog" }}
+- [{{ .Title }}]({{ .Permalink }})
+{{- end }}
+{{- with site.GetPage "/privacy" }}
+- [{{ .Title }}]({{ .Permalink }})
+{{- end }}
 
-## Blog
+## {{ (site.GetPage "/blog").Title }}
 {{ range (site.GetPage "/blog").Pages.ByDate.Reverse }}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
 {{- end }}
