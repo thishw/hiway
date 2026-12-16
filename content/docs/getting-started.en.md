@@ -1,6 +1,9 @@
 ---
 title: "Getting started"
 description: "Install the plugin, then let the size of the task decide how much process it gets."
+seo:
+  title: "Getting Started with hiway-kit — Claude Code & Codex Setup"
+  description: "Install hiway-kit for Claude Code, Codex, or Antigravity, run your first plan-task and auto-dev loop, and verify completion by command exit code."
 publishDate: 2026-10-02
 lastmod: 2026-11-22
 weight: 1

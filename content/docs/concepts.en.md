@@ -1,6 +1,9 @@
 ---
 title: "Concepts"
 description: "The ideas the kit is built on, and where each one lives in the plugin."
+seo:
+  title: "Core Concepts — hiway-kit Agents, Skills, Rules & Gates"
+  description: "How hiway-kit uses planning gates, adversarial review, feedback ledgers, and exit-code checks across agents, skills, and rules for coding agents."
 publishDate: 2026-10-02
 lastmod: 2026-11-21
 weight: 2

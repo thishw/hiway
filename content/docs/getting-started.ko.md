@@ -1,6 +1,9 @@
 ---
 title: "시작하기"
 description: "hiway-kit을 설치하고, 작업 크기에 맞는 만큼만 절차를 태웁니다."
+seo:
+  title: "hiway-kit 설치·시작하기 — Claude Code·Codex"
+  description: "Claude Code·Codex·Antigravity에 hiway-kit 플러그인을 설치하고 첫 계획·검증 루프를 실행하는 가이드입니다."
 publishDate: 2026-10-02
 lastmod: 2026-12-13
 weight: 1

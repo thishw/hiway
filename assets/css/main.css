@@ -907,9 +907,13 @@ tbody th {
 .article .doc-head,
 .article .prose,
 .article .pager,
+.article .post-related,
 .article .tags {
   max-width: var(--measure);
   margin-inline: auto;
+}
+.article .post-related {
+  margin-top: 1.25rem;
 }
 .article .tags {
   margin-top: 1.5rem;
@@ -953,19 +957,23 @@ tbody th {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.post-list h2 {
+.post-list h2,
+.post-list h3 {
   margin-top: 0.4rem;
   font-size: var(--t-lg);
   font-weight: 400;
 }
-:lang(ko) .post-list h2 {
+:lang(ko) .post-list h2,
+:lang(ko) .post-list h3 {
   font-size: var(--t-md);
   font-weight: 600;
 }
-.post-list h2 a {
+.post-list h2 a,
+.post-list h3 a {
   text-decoration: none;
 }
-.post-list h2 a:hover {
+.post-list h2 a:hover,
+.post-list h3 a:hover {
   text-decoration: underline;
   text-decoration-color: var(--gate);
 }

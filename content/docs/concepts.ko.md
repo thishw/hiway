@@ -1,6 +1,9 @@
 ---
 title: "개념"
 description: "킷이 기대는 생각들, 그리고 각각이 플러그인 어디에 있는지."
+seo:
+  title: "hiway-kit 핵심 개념 — 에이전트·스킬·규칙·완료 게이트"
+  description: "hiway-kit의 기획 관문, 적대적 리뷰, 종료 코드 완료 판정 등 핵심 개념과 플러그인 구성을 설명합니다."
 publishDate: 2026-10-02
 lastmod: 2026-11-21
 weight: 2
