@@ -17,6 +17,11 @@
     {{- with .NextInSection }}<a href="{{ .RelPermalink }}" rel="prev">{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
     {{- with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="next">{{ .LinkTitle }}</a>{{ end }}
   </nav>
+  <nav class="post-related actions" aria-label="{{ T "explore_more" }}">
+    {{- with site.GetPage "/blog" }}<a class="textlink" href="{{ .RelPermalink }}">{{ T "all_posts" }}</a>{{ end }}
+    {{- with site.GetPage "/docs/getting-started" }}<a class="textlink" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{- with site.GetPage "/docs/concepts" }}<a class="textlink" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </nav>
   {{- with .Params.tags }}
   <ul class="tags" aria-label="{{ T "tags" }}">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
   {{- end }}

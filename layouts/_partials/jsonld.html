@@ -1,4 +1,6 @@
-{{- $desc := (or .Description .Params.summary site.Params.description) | plainify -}}
+{{- $desc := or .Description .Params.summary site.Params.description -}}
+{{- with .Params.seo }}{{ with .description }}{{ $desc = . }}{{ end }}{{ end -}}
+{{- $desc = $desc | plainify -}}
 {{- $lang := site.Language.Locale | default site.Language.Lang -}}
 {{- /* Entities carry stable @ids — one Organization for the site, one WebSite per language
        home — so every page's markup points at the same nodes instead of repeating loose copies. */ -}}

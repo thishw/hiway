@@ -155,6 +155,33 @@
   </div>
 </section>
 
+{{- with site.GetPage "/blog" }}
+{{- $recent := first 3 .Pages.ByDate.Reverse }}
+{{- if $recent }}
+<section class="band" aria-labelledby="recent-posts-title">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="recent-posts-title">{{ T "recent_posts" }}</h2>
+      <div class="prose-lg"><p>{{ .Description }}</p></div>
+    </div>
+    <ul class="post-list">
+      {{- range $recent }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    <div class="actions">
+      <a class="textlink" href="{{ .RelPermalink }}">{{ T "all_posts" }}</a>
+      {{- with site.GetPage "/docs" }}<a class="textlink" href="{{ .RelPermalink }}">{{ T "browse_docs" }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- end }}
+
 <section class="closing" aria-label="{{ $p.closing.label }}">
   <div class="wrap">
     <p>{{ $p.closing.line }}</p>

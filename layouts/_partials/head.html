@@ -4,8 +4,12 @@
        without changing the visible copy (H1, summary, list text). Korean pages use it to stay
        within Naver's guide (title ≤ 40, description ≤ 80 characters); English descriptions
        stay full length for Google and Bing snippets. */ -}}
-{{- $title := printf "%s — hiway-kit" .Title }}
-{{- if .IsHome }}{{ $title = .Params.hero.headline }}{{ end }}
+{{- $title := .Title }}
+{{- if .IsHome }}
+  {{- $title = .Params.hero.headline }}
+{{- else if not (strings.Contains (lower .Title) "hiway-kit") }}
+  {{- $title = printf "%s — hiway-kit" .Title }}
+{{- end }}
 {{- with .Params.seo }}{{ with .title }}{{ $title = . }}{{ end }}{{ end }}
 {{- $desc := or .Description .Params.summary site.Params.description }}
 {{- with .Params.seo }}{{ with .description }}{{ $desc = . }}{{ end }}{{ end }}
@@ -69,7 +73,11 @@
 </script>
 <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-{{- $css := slice (resources.Get "css/pretendard.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+{{- $needPretendard := or (eq site.Language.Lang "ko") (eq .Layout "changelog") }}
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{- if $needPretendard }}
+  {{- $css = slice (resources.Get "css/pretendard.css") (resources.Get "css/main.css") | resources.Concat "css/site-ko.css" | minify | fingerprint }}
+{{- end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- with (.OutputFormats.Get "rss" | default (site.Home.OutputFormats.Get "rss")) }}
 <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="hiway-kit">
