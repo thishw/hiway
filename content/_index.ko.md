@@ -80,7 +80,7 @@ features:
         label: "skills/session-history"
         path: "tree/plugins/common/skills/session-history"
     - title: "여러 하네스에서"
-      body: "공통 스킬과 규칙은 Claude Code·Codex·Antigravity에서 사용할 수 있습니다. 전용 서브에이전트는 Claude Code에서 지원하고, 도구 호출을 막는 훅은 Claude Code에 레포 마켓플레이스로 설치했을 때 지원합니다. 하네스별 적용 방식은 아래 표에서 확인할 수 있습니다."
+      body: "공통 스킬과 규칙은 Claude Code·Codex·Antigravity에서 사용할 수 있습니다. 전용 서브에이전트와 도구 호출을 막는 훅은 Claude Code에서 지원하며, 레포 마켓플레이스 설치에는 훅이 항상 들어 있습니다. 하네스별 적용 방식은 아래 표에서 확인할 수 있습니다."
       where:
         label: "README: Where it runs"
         path: "blob/README.md#where-it-runs"
@@ -109,14 +109,14 @@ harnesses:
         - { state: "yes", text: "인식" }
         - { state: "no", text: "없음" }
         - { state: "no", text: "없음" }
-  note: "Claude Code에서 Anthropic 디렉토리에는 훅 없는 축소판이 올라가므로 규칙이 주입되지 않고 아무것도 차단되지 않습니다(새 버전이 심사를 통과하기 전까지는 훅이 있는 이전 버전이 그대로 제공됩니다). Codex는 한 번 승인하기 전까지 플러그인 훅을 조용히 건너뜁니다. 방법은 [시작하기 문서](/ko/docs/getting-started/#codex)에 있습니다."
+  note: "Claude Code에서 Anthropic 디렉토리로 설치하면 지금은 훅이 있는 이전 버전이 설치됩니다. 앞으로 디렉토리에 올릴 버전은 훅이 없는 축소판이고 아직 심사를 통과하지 않았습니다. 디렉토리가 축소판으로 바뀌면 거기서는 규칙이 주입되지 않고 아무것도 차단되지 않습니다. 전체 기능은 레포 마켓플레이스로 설치하세요. Codex는 한 번 승인하기 전까지 플러그인 훅을 조용히 건너뜁니다. 방법은 [시작하기 문서](/ko/docs/getting-started/#codex)에 있습니다."
 
 install:
   heading: "설치"
   claude:
     title: "Claude Code"
-    body: "Claude Code에 내장된 Anthropic 디렉토리에서는 심사를 통과한 버전을 설치할 수 있습니다. 위에 표시된 저장소 릴리스보다 이전 버전일 수 있습니다. 디렉토리에는 축소판이 올라갑니다. 훅(규칙 주입·민감 경로 차단·자동 포맷·종료 시 검사), Python 도구, code-intel·session-history·harness-export 스킬이 없고, 파일을 고치는 에이전트는 worktree 격리 없이 돕니다. 새 버전이 심사를 통과하기 전까지는 이전 버전이 그대로 제공됩니다. 전체 기능은 레포 마켓플레이스로 설치하세요."
-    alt: "`main`을 바로 따라가고 훅까지 쓰려면 이 레포를 마켓플레이스로 추가합니다. 훅은 이 머신의 `python3`(3.9 이상)에서 실행됩니다. 둘 중 하나만 설치하세요. 둘 다 설치하면 모든 스킬이 두 번 로드되고 버전이 섞입니다."
+    body: "Claude Code에 내장된 Anthropic 디렉토리에서는 지금 심사를 통과한 이전 버전이 설치됩니다. 이 버전에는 훅이 있지만, 위에 표시된 저장소 릴리스보다 뒤처질 수 있습니다. 앞으로 디렉토리에 올릴 버전은 훅(규칙 주입·민감 경로 차단·자동 포맷·종료 시 검사), Python 도구, 일부 스킬을 뺀 축소판이며, 파일을 고치는 에이전트는 worktree 격리 없이 돕니다. 이 축소판은 아직 심사를 통과하지 않았습니다. 최신 버전과 전체 기능은 레포 마켓플레이스로 설치하세요."
+    alt: "`main`을 바로 따라가고 전체 기능을 쓰려면 이 레포를 마켓플레이스로 추가합니다. 훅은 이 머신의 `python3`(3.9 이상)에서 실행됩니다. 둘 중 하나만 설치하세요. 둘 다 설치하면 모든 스킬이 두 번 로드되고 버전이 섞입니다."
     after: "플러그인은 사용자 범위로 설치되므로, 이미 실행 중인 세션을 포함해 이 머신의 모든 세션이 바뀝니다. 긴 작업이 돌고 있지 않을 때 설치하세요. 레포 마켓플레이스로 설치했다면 업데이트는 `/plugin marketplace update hiway-kit`."
   others:
     - title: "Codex"
