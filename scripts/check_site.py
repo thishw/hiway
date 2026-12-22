@@ -4,7 +4,8 @@
   check_site.py hand-numbers [--root .]     no hand-written counts or versions in sources
   check_site.py origins [--public public]   built pages load nothing from another origin,
                                             and carry no analytics or ad code
-  check_site.py overflow [--public public]  no built page scrolls sideways at 390x844
+  check_site.py overflow [--public public]  no built page scrolls sideways at 390x844, and
+                                            every page really was measured 390px wide
                                             (needs Chrome: $CHROME, or google-chrome/chromium on PATH)
   check_site.py kit-links [--root .] [--tag vX.Y.Z | --from-path ../hiway-kit]
                                             every hiway-kit blob/tree link in content/ names a
@@ -36,7 +37,7 @@ import unicodedata
 from functools import partial
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 SITE_HOST = "hiway.thishw.com"
 
@@ -260,22 +261,31 @@ def origins(public: Path) -> list[str]:
 
 # --- sideways overflow on a phone ------------------------------------------------
 #
-# Every built page is opened in headless Chrome at 390x844 and must not be wider than the
-# window. Pages are served from a throwaway local server that appends a measuring script to
-# each HTML response (nothing in public/ is touched); the script writes the result into
-# <title>, which --dump-dom prints. The title is "ovf|<scrollWidth>|<clientWidth>|<culprits>".
+# Every built page is laid out 390x844 in headless Chrome and must not be wider than that.
+# --window-size cannot do this: desktop Chrome raises a narrow window to its own minimum
+# (500px), which hides anything that only overflows below it. So a throwaway local server
+# serves, next to the untouched files of public/, a frame page holding an <iframe> of exactly
+# that size; an iframe's width is the viewport of the page inside it, media queries included.
+# Once the page and its fonts have loaded, the frame page writes the measurement into its own
+# <title>, which --dump-dom prints: "ovf|<scrollWidth>|<clientWidth>|<innerWidth>|<culprits>".
+# A page measured at any other width fails: the check would prove nothing about a phone.
 PHONE_WIDTH, PHONE_HEIGHT = 390, 844
 CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
-MEASURE = (
-    "<script>addEventListener('load',function(){var d=document.documentElement,w=d.clientWidth,"
-    "c=function(e){for(e=e.parentElement;e;e=e.parentElement)if(getComputedStyle(e).overflowX!='visible')return 1},"
-    "o=[].filter.call(document.body.querySelectorAll('*'),function(e){"
-    "var r=e.getBoundingClientRect();return r.width>0&&r.right>w+1&&!c(e)}).slice(0,4).map(function(e){"
+FRAME_ROUTE = "/__overflow__"
+FRAME_PAGE = (
+    "<!doctype html><meta charset=utf-8><title>unmeasured</title><body style=margin:0><script>"
+    "function measure(f){var w=f.contentWindow,doc=w.document;doc.fonts.ready.then(function(){"
+    "var d=doc.documentElement,cw=d.clientWidth,"
+    "c=function(e){for(e=e.parentElement;e;e=e.parentElement)if(w.getComputedStyle(e).overflowX!='visible')return 1},"
+    "o=[].filter.call(doc.body.querySelectorAll('*'),function(e){"
+    "var r=e.getBoundingClientRect();return r.width>0&&r.right>cw+1&&!c(e)}).slice(0,4).map(function(e){"
     "return e.tagName.toLowerCase()+(typeof e.className=='string'&&e.className?'.'+e.className.split(' ')[0]:'')});"
-    "document.title='ovf|'+d.scrollWidth+'|'+w+'|'+o.join(';')})</script>"
+    "document.title='ovf|'+d.scrollWidth+'|'+cw+'|'+w.innerWidth+'|'+o.join(';')})}</script>"
+    '<iframe src="__SRC__" onload="measure(this)" '
+    f'style="display:block;border:0;width:{PHONE_WIDTH}px;height:{PHONE_HEIGHT}px"></iframe>'
 )
 REDIRECT = re.compile(r"http-equiv=[\"']?refresh", re.I)
-MEASURED = re.compile(r"<title>ovf\|(\d+)\|(\d+)\|([^<]*)</title>")
+MEASURED = re.compile(r"<title>ovf\|(\d+)\|(\d+)\|(\d+)\|([^<]*)</title>")
 
 
 def find_chrome() -> str | None:
@@ -289,16 +299,15 @@ def find_chrome() -> str | None:
     return None
 
 
-class _Measuring(http.server.SimpleHTTPRequestHandler):
-    """Serves public/ and appends MEASURE to every HTML page."""
+class _Framing(http.server.SimpleHTTPRequestHandler):
+    """Serves public/ as it is, plus FRAME_PAGE around the page named by ?page=."""
 
     def do_GET(self):  # noqa: N802 (stdlib name)
-        path = Path(self.translate_path(self.path))
-        if path.is_dir():
-            path = path / "index.html"
-        if path.suffix != ".html" or not path.is_file():
+        url = urlsplit(self.path)
+        if url.path != FRAME_ROUTE:
             return super().do_GET()
-        body = (path.read_text(encoding="utf-8") + MEASURE).encode("utf-8")
+        page = parse_qs(url.query)["page"][0]
+        body = FRAME_PAGE.replace("__SRC__", html.escape("/" + quote(page))).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -309,10 +318,12 @@ class _Measuring(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def measure_page(chrome: str, url: str) -> tuple[int, int, str] | None:
+def measure_page(chrome: str, url: str) -> tuple[int, int, int, str] | None:
+    """(scrollWidth, clientWidth, innerWidth, culprits) of the framed page, or None."""
     cmd = [
-        chrome, "--headless", "--no-sandbox", "--disable-gpu",
-        f"--window-size={PHONE_WIDTH},{PHONE_HEIGHT}", "--virtual-time-budget=5000",
+        # --hide-scrollbars: a classic scrollbar would take width away from the 390px.
+        chrome, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+        "--window-size=800,900", "--virtual-time-budget=5000",
         "--dump-dom", url,
     ]
     try:
@@ -320,7 +331,9 @@ def measure_page(chrome: str, url: str) -> tuple[int, int, str] | None:
     except subprocess.TimeoutExpired:
         return None
     m = MEASURED.search(out)
-    return (int(m.group(1)), int(m.group(2)), html.unescape(m.group(3))) if m else None
+    if not m:
+        return None
+    return int(m.group(1)), int(m.group(2)), int(m.group(3)), html.unescape(m.group(4))
 
 
 def overflow(public: Path, chrome: str) -> list[str]:
@@ -328,20 +341,29 @@ def overflow(public: Path, chrome: str) -> list[str]:
     if not pages:
         return [f"{public}: no HTML pages (run hugo first)"]
     server = http.server.ThreadingHTTPServer(
-        ("127.0.0.1", 0), partial(_Measuring, directory=str(public))
+        ("127.0.0.1", 0), partial(_Framing, directory=str(public))
     )
     threading.Thread(target=server.serve_forever, daemon=True).start()
     problems: list[str] = []
+    measured = 0
     try:
         for f in pages:
             rel = f.relative_to(public).as_posix()
             if REDIRECT.search(f.read_text(encoding="utf-8")):
                 continue  # an alias page: it renders nothing and sends the browser elsewhere
-            got = measure_page(chrome, f"http://127.0.0.1:{server.server_port}/{rel}")
+            query = urlencode({"page": rel})
+            got = measure_page(chrome, f"http://127.0.0.1:{server.server_port}{FRAME_ROUTE}?{query}")
             if got is None:
                 problems.append(f"{rel}: could not be measured (no result from Chrome)")
                 continue
-            scroll, client, culprits = got
+            scroll, client, inner, culprits = got
+            if (client, inner) != (PHONE_WIDTH, PHONE_WIDTH):
+                problems.append(
+                    f"{rel}: measured in a {inner}px viewport with a {client}px document, "
+                    f"not {PHONE_WIDTH}px"
+                )
+                continue
+            measured += 1
             if scroll > client:
                 problems.append(
                     f"{rel}: {scroll}px wide in a {client}px window"
@@ -349,6 +371,8 @@ def overflow(public: Path, chrome: str) -> list[str]:
                 )
     finally:
         server.shutdown()
+        server.server_close()
+    print(f"overflow: {measured} page{'s' if measured != 1 else ''} measured at {PHONE_WIDTH}px")
     return problems
 
 

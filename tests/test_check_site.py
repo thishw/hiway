@@ -168,17 +168,23 @@ class OriginTests(unittest.TestCase):
 
 
 FAKE_CHROME = """#!{python}
-# Stands in for Chrome: fetches the page from the check's local server (so the measuring
-# script must have been appended), then reports a width that depends on the page text.
-import sys, urllib.request
-page = urllib.request.urlopen(sys.argv[-1]).read().decode()
-if "addEventListener('load'" not in page:
-    sys.exit(0)
+# Stands in for Chrome: fetches the frame page from the check's local server, then the page
+# inside the frame, and reports widths that depend on the page text.
+import re, sys, urllib.parse, urllib.request
+url = sys.argv[-1]
+frame = urllib.request.urlopen(url).read().decode()
+src = re.search(r'<iframe src="([^"]+)"', frame).group(1)
+page = urllib.request.urlopen(urllib.parse.urljoin(url, src)).read().decode()
 if "NOMEASURE" in page:
-    print("<html><title>x</title></html>")
+    print("<html><title>unmeasured</title></html>")
 else:
-    width = 470 if "WIDE" in page else 390
-    print("<html><title>ovf|%d|390|pre.code</title></html>" % width)
+    scroll = 470 if "WIDE" in page else 390
+    client = inner = 390
+    if "MINWINDOW" in page:
+        scroll = client = inner = 500
+    if "SCROLLBAR" in page:
+        scroll = client = 375
+    print("<html><title>ovf|%d|%d|%d|pre.code</title></html>" % (scroll, client, inner))
 """
 
 
@@ -199,6 +205,16 @@ class OverflowTests(unittest.TestCase):
 
     def test_fitting_pages_pass(self):
         self.assertEqual(self.run_on({"index.html": "<p>ok</p>", "b/index.html": "<p>ok</p>"}), [])
+
+    def test_a_width_other_than_390_fails_even_when_nothing_overflows(self):
+        for marker, widths in (("MINWINDOW", ("500px viewport", "500px document")),
+                               ("SCROLLBAR", ("390px viewport", "375px document"))):
+            with self.subTest(marker=marker):
+                problems = self.run_on({"index.html": f"<p>{marker}</p>"})
+                self.assertEqual(len(problems), 1, problems)
+                for width in widths:
+                    self.assertIn(width, problems[0])
+                self.assertIn("not 390px", problems[0])
 
     def test_alias_redirect_pages_are_skipped(self):
         alias = "<meta http-equiv=refresh content=\"0; url=https://hiway.thishw.com/x/\">WIDE"
@@ -222,6 +238,48 @@ class OverflowTests(unittest.TestCase):
         finally:
             for k, v in old.items():
                 os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+
+class RealChromeOverflowTests(unittest.TestCase):
+    """The measurement itself, in a real browser: CI has one, elsewhere set $CHROME."""
+
+    def setUp(self):
+        self.chrome = cs.find_chrome()
+        if not self.chrome:
+            if os.environ.get("CI"):
+                self.fail("no Chrome on a CI runner: the width measurement is untested")
+            self.skipTest("no Chrome (set CHROME=/path/to/chrome)")
+
+    def run_on(self, body: str) -> list[str]:
+        page = (
+            '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width">'
+            "<style>body{margin:0}</style>" + body
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            public = tree(Path(tmp), {"docs/a b/index.html": page})
+            with redirect_stdout(io.StringIO()):
+                return cs.overflow(public, self.chrome)
+
+    def assert_wide(self, body: str, width: int, culprit: str = "div.wide"):
+        problems = self.run_on(body)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn(f"{width}px wide in a 390px window", problems[0])
+        self.assertIn(culprit, problems[0])
+
+    def test_420px_element_is_caught(self):
+        self.assert_wide('<div class=wide style="width:420px">x</div>', 420)
+
+    def test_overflow_only_below_500px_is_caught(self):
+        self.assert_wide(
+            "<style>@media (max-width:499px){.wide{width:420px}}</style><div class=wide>x</div>", 420
+        )
+
+    def test_390px_fits_and_391px_does_not(self):
+        # Tall enough to scroll: a scrollbar must not eat into the 390px.
+        tall = '<div style="height:3000px"></div>'
+        self.assertEqual(self.run_on('<div style="width:390px">x</div>' + tall), [])
+        # One pixel over fails on the document width; elements are only named from two over.
+        self.assert_wide('<div style="width:391px">x</div>' + tall, 391, culprit="")
 
 
 KIT_README = """# hiway-kit

@@ -74,7 +74,9 @@ python3 scripts/check_site.py kit-links            # 6. every hiway-kit blob/tre
 
 `kit-links` reads the newest hiway-kit release tag, fetched the same way as `fetch-kit-facts.py`, because the home page renders its kit links against that tag. Every hiway-kit link in `content/` is checked against that one tree, including URLs that name `main`. To check against a release candidate before it is tagged, pass `--from-path ../hiway-kit` (local only) or pin a tag with `--tag`. A link to a kit path or README heading that only exists on an unreleased branch stays red until the kit release that adds it is tagged, so merge such a site change after that release.
 
-`overflow` opens every built page in headless Chrome (`$CHROME`, else `google-chrome`/`chromium` on `PATH`; CI uses the one preinstalled on `ubuntu-latest`). Exit 2 means no browser was found.
+`overflow` opens every built page in headless Chrome (`$CHROME`, else `google-chrome`/`chromium` on `PATH`; CI uses the one preinstalled on `ubuntu-latest`). Exit 2 means no browser was found. The page is laid out in a 390×844 `<iframe>`, because desktop Chrome widens a narrow `--window-size` to its 500px minimum; a page measured at any other width than 390px fails.
+
+The tests that run the measurement in a real browser are skipped when no Chrome is found (they fail instead when `CI` is set), so run the tests with `CHROME=/path/to/chrome` after changing the check.
 
 In CI, Hugo and htmltest are downloaded at a pinned version and verified against a SHA-256 before use.
 
