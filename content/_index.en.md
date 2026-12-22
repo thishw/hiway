@@ -106,7 +106,7 @@ harnesses:
         - { state: "yes", text: "Recognized" }
         - { state: "no", text: "No" }
         - { state: "no", text: "No" }
-  note: "In Claude Code, Anthropic's directory currently installs an older version that has the hooks. The edition planned for it has none and has not passed review yet; once the directory switches to it, rules are not injected and nothing is blocked there. For the full kit, use the repository marketplace. Codex skips plugin hooks in silence until you approve them once. The [getting-started guide](/docs/getting-started/#codex) shows how."
+  note: "In Claude Code, Anthropic's directory currently installs an older version that has the hooks. The edition planned for it has none and has not passed review yet; once the directory switches to it, rules are not injected and nothing is blocked there. For the full kit, use the repository marketplace. Approve the hooks when Codex asks. Codex 0.164 or later asks again after each kit update, and the hooks do not run until you approve them. The [getting-started guide](/docs/getting-started/#codex) shows how."
 
 install:
   heading: "Install"

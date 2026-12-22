@@ -74,7 +74,7 @@ codex plugin list   # hiway-kit@hiway-kit-marketplace 가 보이면 성공
 
 이미 로컬에 클론한 버전을 설치하려면 `codex plugin marketplace add`에 그 경로를 넘기세요. 저장소 마켓플레이스와 Codex 플러그인 디렉토리는 배포 경로가 다릅니다.
 
-**그다음 훅 신뢰를 한 번 승인합니다.** Codex는 승인 전까지 플러그인 훅을 조용히 건너뛰고, 규칙이 주입되지 않았다는 사실을 세션 어디에서도 알려 주지 않습니다. 프로젝트에서 대화형 `codex` 세션을 한 번 열어 훅 신뢰 프롬프트를 승인하세요. 비대화형 `codex exec`에는 프롬프트가 없어서 `--dangerously-bypass-hook-trust`를 주지 않으면 훅이 계속 건너뛰어집니다. 이미 신뢰하는 환경에서만 쓰세요.
+**그다음 훅을 승인합니다.** 프로젝트에서 대화형 `codex` 세션을 열고 Codex가 물으면 훅을 승인하세요. Codex 0.164 이상은 킷을 업데이트할 때마다 다시 묻고, 승인하기 전까지 훅이 실행되지 않습니다. 비대화형 `codex exec`에는 프롬프트가 없어서 `--dangerously-bypass-hook-trust`를 주지 않으면 훅이 계속 건너뛰어집니다. 이미 신뢰하는 환경에서만 쓰세요.
 
 훅이 없어도 규칙은 `AGENTS.md`로 Codex에 닿습니다(`/harness-export`로 내보냅니다). Codex는 서브에이전트를 노출하지 않으므로, 에이전트를 지정하는 스킬은 같은 계약을 세션 안에서 수행합니다.
 

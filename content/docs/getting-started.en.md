@@ -74,7 +74,7 @@ codex plugin list   # shows hiway-kit@hiway-kit-marketplace
 
 To install from an existing local checkout, pass its path to `codex plugin marketplace add`. The repository marketplace and the Codex plugin directory have separate release paths.
 
-**Then trust the hooks once.** Codex skips a plugin's hooks in silence until you approve them, and nothing in the session tells you the rules were not injected. Start an interactive `codex` session in your project and approve the hook trust prompt. With non-interactive `codex exec` there is no prompt, so hooks stay skipped unless you pass `--dangerously-bypass-hook-trust`; use it only where you already trust the plugin.
+**Then approve the hooks.** Start an interactive `codex` session in your project and approve the hooks when Codex asks. Codex 0.164 or later asks again after each kit update, and the hooks do not run until you approve them. With non-interactive `codex exec` there is no prompt, so hooks stay skipped unless you pass `--dangerously-bypass-hook-trust`; use it only where you already trust the plugin.
 
 Even without hooks, the rules still reach Codex through `AGENTS.md` (export them with `/harness-export`). Codex exposes no subagents, so skills that name an agent perform the same contract inside the session.
 
