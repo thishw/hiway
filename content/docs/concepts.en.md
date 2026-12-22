@@ -30,7 +30,7 @@ The kit combines four lines of thought:
 
 Two complementary ideas shape how the kit runs.
 
-**Harness engineering** is about *where and with what* an agent acts: context injected at session start, a curated tool list per agent, guard-rail hooks (`protect-sensitive`, `stop-validator`), and plan files on disk. The hooks ship only with the repository-marketplace install; the [getting-started guide](/docs/getting-started/) explains why.
+**Harness engineering** is about *where and with what* an agent acts: context injected at session start, a curated tool list per agent, guard-rail hooks (`protect-sensitive`, `stop-validator`), and plan files on disk. The repository-marketplace install always includes the hooks. Anthropic's directory currently installs an older version that has them too, but the edition planned for it leaves them out; the [getting-started guide](/docs/getting-started/) explains why.
 
 **Loop engineering** is about *how long and how persistently* it acts. A gate is a deliberate stop where a person approves the design (`brainstorming`, `plan-task`). A loop is execution: `auto-dev` runs an approved plan without asking at every step, until it reaches a P0 question, the end of the plan, or a guard. A loop never skips a gate.
 
@@ -77,7 +77,7 @@ Where: `agents/review-code.md`, `skills/multi-perspective-review/`.
 
 Findings from review and validation are normalized and written to a feedback ledger under your repository's `.git/kit/`. The ledger has a cap, removes duplicates and lets old entries decay. At the next session start, a digest of recurring findings is injected as `=== LESSONS ===`, so the same mistake is caught before it is made again.
 
-Inside a session there is a shorter loop. When a session that changed Python files tries to stop, the Stop hook runs ruff and the tests that session edited; on a failure it blocks the stop, and the agent has to fix the problem first. Both the LESSONS injection and the Stop hook are hooks, so they run with the repository-marketplace install only.
+Inside a session there is a shorter loop. When a session that changed Python files tries to stop, the Stop hook runs ruff and the tests that session edited; on a failure it blocks the stop, and the agent has to fix the problem first. Both the LESSONS injection and the Stop hook are hooks, so they run only where the installed version includes hooks.
 
 Where: `rules/feedback-loop.md`, `tools/feedback_ledger.py`, `hooks/stop-validator.py`.
 

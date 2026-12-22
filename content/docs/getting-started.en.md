@@ -11,7 +11,7 @@ weight: 1
 
 ## Before you install
 
-You need the [Claude Code CLI](https://claude.com/product/claude-code) (`claude --version`). The kit's hooks (repository-marketplace install only, see below) run on your machine's `python3`, version 3.9 or newer; the macOS system Python qualifies. On an older interpreter the hooks do nothing and the session warns you once.
+You need the [Claude Code CLI](https://claude.com/product/claude-code) (`claude --version`). The kit's hooks run on your machine's `python3`, version 3.9 or newer; the macOS system Python qualifies. On an older interpreter the hooks do nothing and the session warns you once.
 
 ## Install in Claude Code
 
@@ -23,9 +23,9 @@ Pick **one** of two paths. Installing both loads every skill twice and mixes ver
 /plugin install hiway-kit@anthropic-plugin-directory
 ```
 
-The directory serves the version Anthropic has approved, so it can trail the repository. Check the installed version before using features from the [latest repository release](/changelog/).
+**What the directory installs today** is an older version that has passed Anthropic's review, and it has the hooks. It can trail the repository, so check the installed version before using features from the [latest repository release](/changelog/).
 
-**The directory gets a reduced edition.** The directory accepts command hooks, script files and some agent settings only from Verified organizations, so it tracks a branch of the kit without them: no hooks (no rule injection at session start, no sensitive-path guard, no auto-format and no stop-time checks), no Python tools, no `code-intel`, `session-history` or `harness-export` skills, and agents that change files run without worktree isolation — they return their changes without committing, one at a time. Until a newer version passes the directory's review, it keeps serving an older one. For the full kit, use the repository marketplace below.
+**What changes next.** The version headed to the directory is a reduced edition, and it has not passed review yet. The directory accepts command hooks, script files and some agent settings only from Verified organizations, so that edition is built from a branch of the kit without them. Compared with the repository release, it has no hooks (no rule injection at session start, no sensitive-path guard, no auto-format and no stop-time checks), no Python tools and no `code-intel`, `session-history` or `harness-export` skills, and agents that change files run without worktree isolation — they return their changes without committing, one at a time. Once it passes review, the directory switches to it. For the latest release and the full kit, use the repository marketplace below.
 
 **From the repository as a marketplace.** This tracks `main` as soon as you update, and it includes the hooks:
 
@@ -48,7 +48,7 @@ Don't run two kits that ship the same skills at the same time. There is no plugi
 
 ## Your first task
 
-With the repository-marketplace install, the kit injects its rules and a short workflow note at session start; the skills and agents work either way. From there, the size of the task decides the path:
+When your install includes the hooks, the kit injects its rules and a short workflow note at session start; the skills and agents work either way. From there, the size of the task decides the path:
 
 | Size | Path |
 | --- | --- |

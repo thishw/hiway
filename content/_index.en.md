@@ -77,7 +77,7 @@ features:
         label: "skills/session-history"
         path: "tree/plugins/common/skills/session-history"
     - title: "More than one harness"
-      body: "Claude Code, Codex and Antigravity can use the shared skills and rules. Dedicated subagents are available in Claude Code, and blocking hooks there when you install from the repository marketplace. The matrix below shows how each host loads the kit."
+      body: "Claude Code, Codex and Antigravity can use the shared skills and rules. Dedicated subagents and blocking hooks are available in Claude Code; the repository marketplace install always includes the hooks. The matrix below shows how each host loads the kit."
       where:
         label: "README: Where it runs"
         path: "blob/README.md#where-it-runs"
@@ -106,14 +106,14 @@ harnesses:
         - { state: "yes", text: "Recognized" }
         - { state: "no", text: "No" }
         - { state: "no", text: "No" }
-  note: "In Claude Code, Anthropic's directory gets a reduced edition without hooks, so rules are not injected and nothing is blocked there (until a newer version passes its review, it keeps serving an older one that still has hooks). Codex skips plugin hooks in silence until you approve them once. The [getting-started guide](/docs/getting-started/#codex) shows how."
+  note: "In Claude Code, Anthropic's directory currently installs an older version that has the hooks. The edition planned for it has none and has not passed review yet; once the directory switches to it, rules are not injected and nothing is blocked there. For the full kit, use the repository marketplace. Codex skips plugin hooks in silence until you approve them once. The [getting-started guide](/docs/getting-started/#codex) shows how."
 
 install:
   heading: "Install"
   claude:
     title: "Claude Code"
-    body: "Anthropic's built-in directory serves versions it has approved, so it can lag the repository release shown above. It now gets a reduced edition: no hooks (no rule injection, sensitive-path guard, auto-format or stop-time checks), no Python tools, no code-intel, session-history or harness-export skills, and file-changing agents run without worktree isolation. Until a newer version passes its review, it keeps serving an older one. For the full kit, use the repository marketplace."
-    alt: "Or add this repository as a marketplace to track `main` directly and get the hooks, which run on your machine's `python3` (3.9 or newer). Pick one: installing both loads every skill twice and mixes versions."
+    body: "Right now, Anthropic's built-in directory installs an older version that has passed review. It has the hooks, but it can trail the repository release shown above. The version headed there next is a reduced edition: no hooks (no rule injection, sensitive-path guard, auto-format or stop-time checks), no Python tools, fewer skills, and file-changing agents without worktree isolation. It has not passed review yet. For the latest release and the full kit, use the repository marketplace."
+    alt: "Or add this repository as a marketplace to track `main` directly and get the full kit. Hooks run on your machine's `python3` (3.9 or newer). Pick one: installing both loads every skill twice and mixes versions."
     after: "Plugins install at user scope, so this changes every session on the machine, including ones already running. Install when no long task is in flight. From the repository marketplace, update with `/plugin marketplace update hiway-kit`."
   others:
     - title: "Codex"
