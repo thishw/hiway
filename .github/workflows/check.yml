@@ -77,12 +77,6 @@ jobs:
         run: |
           google-chrome --version
           python3 scripts/check_site.py overflow
-      - name: TEMPORARY probe - real width of headless Chrome at --window-size=390,844
-        run: |
-          printf '%s' '<!doctype html><title>x</title><body style="margin:0"><div style="height:3000px">tall</div><script>addEventListener("load",function(){document.title="probe|inner="+innerWidth+"|client="+document.documentElement.clientWidth})</script>' > /tmp/probe.html
-          for extra in "" "--hide-scrollbars"; do
-            echo "flags [$extra]: $(google-chrome --headless --no-sandbox --disable-gpu $extra --window-size=390,844 --virtual-time-budget=2000 --dump-dom file:///tmp/probe.html 2>/dev/null | grep -o 'probe|[^<]*' | head -1)"
-          done
       - name: Upload the built site for visual review
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
