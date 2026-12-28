@@ -36,7 +36,12 @@ CHANGELOG = """# Changelog
 
 ## [2.0.0] — 2026-09-30
 
+Intro with a [guide](docs/a.md#b), a [site](https://example.com/) and an [anchor](#c).
+
 ### Changed — something
+
+- Details.
+
 ### Added — another
 
 ## [1.0.0] — 2026-09-01
@@ -106,6 +111,22 @@ class CountTests(unittest.TestCase):
         self.assertEqual([e["version"] for e in cl], ["2.1.0", "2.0.0"])
         self.assertEqual(cl[1]["headings"], ["Changed — something", "Added — another"])
         self.assertEqual(cl[0]["date"], "2026-10-02")
+
+    def test_changelog_keeps_the_intro_and_the_full_notes(self):
+        newest, older = fkf.parse_changelog(CHANGELOG, limit=2)
+        self.assertEqual(newest["intro"], "")
+        self.assertEqual(newest["notes"], "### Fixed — newest fix")
+        self.assertTrue(older["intro"].startswith("Intro with a [guide](docs/a.md#b)"))
+        self.assertNotIn("###", older["intro"])
+        self.assertIn("- Details.", older["notes"])
+        self.assertTrue(older["notes"].endswith("### Added — another"))
+        self.assertNotIn("1.0.0", older["notes"])
+
+    def test_changelog_points_only_relative_links_at_the_tag(self):
+        intro = fkf.parse_changelog(CHANGELOG, limit=2, tag="v2.1.0")[1]["intro"]
+        self.assertIn(f"](https://github.com/{fkf.REPO}/blob/v2.1.0/docs/a.md#b)", intro)
+        self.assertIn("](https://example.com/)", intro)
+        self.assertIn("](#c)", intro)
 
     def test_privacy_drops_title_and_reads_date(self):
         p = fkf.parse_privacy(PRIVACY)

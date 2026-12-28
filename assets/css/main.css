@@ -1012,6 +1012,16 @@ tbody th {
 .release li + li {
   margin-top: 0.35rem;
 }
+.release .prose {
+  margin-top: 0;
+  min-width: 0;
+  color: var(--ink-soft);
+}
+.release .prose h3 {
+  font-size: inherit;
+  margin-top: 1.6em;
+  color: var(--ink);
+}
 .releases {
   margin-top: 2.5rem;
   max-width: 50rem;
