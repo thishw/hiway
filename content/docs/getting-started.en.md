@@ -64,7 +64,7 @@ Other skills you will reach for: `/review` for a lint, adversarial review and, w
 
 ## Codex {#codex}
 
-Add the GitHub repository as a plugin marketplace:
+To use the hooks in Codex, add the GitHub repository as a plugin marketplace:
 
 ```bash
 codex plugin marketplace add This-HW/hiway-kit
@@ -72,9 +72,11 @@ codex plugin add hiway-kit@hiway-kit-marketplace
 codex plugin list   # shows hiway-kit@hiway-kit-marketplace
 ```
 
-To install from an existing local checkout, pass its path to `codex plugin marketplace add`. The repository marketplace and the Codex plugin directory have separate release paths.
+To install from an existing local checkout, pass its path to `codex plugin marketplace add`.
 
-**Then approve the hooks.** Start an interactive `codex` session in your project and approve the hooks when Codex asks. Codex 0.164 or later asks again after each kit update, and the hooks do not run until you approve them. With non-interactive `codex exec` there is no prompt, so hooks stay skipped unless you pass `--dangerously-bypass-hook-trust`; use it only where you already trust the plugin.
+**OpenAI's plugin directory.** The kit also has a [public page in OpenAI's plugin directory](https://chatgpt.com/plugins/plugins_6abc67995c388191977668e2923ed962). That edition contains the skills only, with no hooks and no agents, so nothing injects the rules at session start. The directory and the repository marketplace have separate release paths, so their versions can differ; the page shows the version it offers. The steps in this section are for the repository marketplace.
+
+**Approve the hooks.** After installing from the repository marketplace, start an interactive `codex` session in your project and approve the hooks when Codex asks. Codex 0.164 or later asks again after each kit update, and the hooks do not run until you approve them. With non-interactive `codex exec` there is no prompt, so hooks stay skipped unless you pass `--dangerously-bypass-hook-trust`; use it only where you already trust the plugin.
 
 Even without hooks, the rules still reach Codex through `AGENTS.md` (export them with `/harness-export`). Codex exposes no subagents, so skills that name an agent perform the same contract inside the session.
 

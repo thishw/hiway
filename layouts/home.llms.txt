@@ -16,6 +16,13 @@
 
 {{ T "llms_directory" }}
 
+{{ T "llms_codex" }}
+
+    codex plugin marketplace add {{ site.Params.marketplace }}
+    codex plugin add hiway-kit@hiway-kit-marketplace
+
+{{ T "llms_codex_directory" (dict "url" site.Params.openai_directory) }}
+
 ## {{ T "docs" }}
 {{ range (site.GetPage "/docs").Pages.ByWeight }}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}

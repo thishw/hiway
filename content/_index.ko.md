@@ -125,7 +125,7 @@ install:
     after: "플러그인은 사용자 범위로 설치되므로, 이미 실행 중인 세션을 포함해 이 머신의 모든 세션이 바뀝니다. 긴 작업이 돌고 있지 않을 때 설치하세요. 레포 마켓플레이스로 설치했다면 업데이트는 `/plugin marketplace update hiway-kit`."
   others:
     - title: "Codex"
-      body: "Codex에서 GitHub 저장소를 플러그인 마켓플레이스로 추가한 뒤 훅을 승인합니다. [단계 보기](/ko/docs/getting-started/#codex)."
+      body: "Codex에서 GitHub 저장소를 플러그인 마켓플레이스로 추가한 뒤 훅을 승인합니다. [단계 보기](/ko/docs/getting-started/#codex). [OpenAI 플러그인 디렉토리](https://chatgpt.com/plugins/plugins_6abc67995c388191977668e2923ed962)에도 공개돼 있으며, 이 버전에는 스킬만 있고 훅과 에이전트는 없습니다."
     - title: "Antigravity"
       body: "GitHub 저장소에서 바로 설치하거나, 로컬 클론의 `plugins/common`을 검증한 뒤 설치합니다. [단계 보기](/ko/docs/getting-started/#antigravity)."
 

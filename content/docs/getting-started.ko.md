@@ -64,7 +64,7 @@ weight: 1
 
 ## 코덱스(Codex) {#codex}
 
-GitHub 저장소를 플러그인 마켓플레이스로 추가합니다.
+Codex에서 훅까지 쓰려면 GitHub 저장소를 플러그인 마켓플레이스로 추가합니다.
 
 ```bash
 codex plugin marketplace add This-HW/hiway-kit
@@ -72,9 +72,11 @@ codex plugin add hiway-kit@hiway-kit-marketplace
 codex plugin list   # hiway-kit@hiway-kit-marketplace 가 보이면 성공
 ```
 
-이미 로컬에 클론한 버전을 설치하려면 `codex plugin marketplace add`에 그 경로를 넘기세요. 저장소 마켓플레이스와 Codex 플러그인 디렉토리는 배포 경로가 다릅니다.
+이미 로컬에 클론한 버전을 설치하려면 `codex plugin marketplace add`에 그 경로를 넘기세요.
 
-**그다음 훅을 승인합니다.** 프로젝트에서 대화형 `codex` 세션을 열고 Codex가 물으면 훅을 승인하세요. Codex 0.164 이상은 킷을 업데이트할 때마다 다시 묻고, 승인하기 전까지 훅이 실행되지 않습니다. 비대화형 `codex exec`에는 프롬프트가 없어서 `--dangerously-bypass-hook-trust`를 주지 않으면 훅이 계속 건너뛰어집니다. 이미 신뢰하는 환경에서만 쓰세요.
+**OpenAI 플러그인 디렉토리.** [OpenAI 플러그인 디렉토리의 공개 페이지](https://chatgpt.com/plugins/plugins_6abc67995c388191977668e2923ed962)에도 킷이 올라와 있습니다. 이 버전에는 스킬만 있고 훅과 에이전트가 없어서, 세션을 시작할 때 규칙이 주입되지 않습니다. 디렉토리와 저장소 마켓플레이스는 배포 경로가 달라 버전이 다를 수 있습니다. 디렉토리가 제공하는 버전은 그 페이지에 표시됩니다. 이 절의 명령은 저장소 마켓플레이스 기준입니다.
+
+**훅을 승인합니다.** 저장소 마켓플레이스로 설치한 뒤 프로젝트에서 대화형 `codex` 세션을 열고 Codex가 물으면 훅을 승인하세요. Codex 0.164 이상은 킷을 업데이트할 때마다 다시 묻고, 승인하기 전까지 훅이 실행되지 않습니다. 비대화형 `codex exec`에는 프롬프트가 없어서 `--dangerously-bypass-hook-trust`를 주지 않으면 훅이 계속 건너뛰어집니다. 이미 신뢰하는 환경에서만 쓰세요.
 
 훅이 없어도 규칙은 `AGENTS.md`로 Codex에 닿습니다(`/harness-export`로 내보냅니다). Codex는 서브에이전트를 노출하지 않으므로, 에이전트를 지정하는 스킬은 같은 계약을 세션 안에서 수행합니다.
 
