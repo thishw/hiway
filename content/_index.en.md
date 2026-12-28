@@ -76,6 +76,11 @@ features:
       where:
         label: "skills/session-history"
         path: "tree/plugins/common/skills/session-history"
+    - title: "See which files your agents load"
+      body: "`context-audit` lists the instruction files, rules, skills and settings in your project and when Claude Code, Codex, Antigravity, Cursor and Hermes load them, according to each one's documentation. It points out files that are likely to be ignored, cut off or loaded twice, and proposes trims. It changes nothing unless you ask. In Claude Code it runs only when you call `/context-audit`."
+      where:
+        label: "skills/context-audit"
+        path: "tree/plugins/common/skills/context-audit"
     - title: "More than one harness"
       body: "Claude Code, Codex and Antigravity can use the shared skills and rules. Dedicated subagents and blocking hooks are available in Claude Code; the repository marketplace install always includes the hooks. The matrix below shows how each host loads the kit."
       where:
@@ -96,7 +101,7 @@ harnesses:
         - { state: "yes", text: "Yes (repository marketplace install)" }
     - name: "Codex"
       cells:
-        - { state: "yes", text: "Injected once you trust the hooks; AGENTS.md as fallback" }
+        - { state: "yes", text: "Injected after you trust the hooks; AGENTS.md as fallback" }
         - { state: "yes", text: "All recognized" }
         - { state: "no", text: "No — skills run in the session" }
         - { state: "no", text: "No" }

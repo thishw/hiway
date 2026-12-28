@@ -79,6 +79,11 @@ features:
       where:
         label: "skills/session-history"
         path: "tree/plugins/common/skills/session-history"
+    - title: "에이전트가 읽는 파일 점검"
+      body: "`context-audit`은 프로젝트의 지침 파일·규칙·스킬·설정을 모아, Claude Code·Codex·Antigravity·Cursor·Hermes가 각각 언제 읽는지 공식 문서 기준으로 정리합니다. 무시되거나 잘리거나 두 번 읽힐 가능성이 큰 파일을 짚고 줄일 방법을 제안합니다. 요청하기 전에는 아무것도 바꾸지 않습니다. Claude Code에서는 `/context-audit`을 직접 호출할 때만 실행됩니다."
+      where:
+        label: "skills/context-audit"
+        path: "tree/plugins/common/skills/context-audit"
     - title: "여러 하네스에서"
       body: "공통 스킬과 규칙은 Claude Code·Codex·Antigravity에서 사용할 수 있습니다. 전용 서브에이전트와 도구 호출을 막는 훅은 Claude Code에서 지원하며, 레포 마켓플레이스 설치에는 훅이 항상 들어 있습니다. 하네스별 적용 방식은 아래 표에서 확인할 수 있습니다."
       where:
