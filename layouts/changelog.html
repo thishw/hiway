@@ -9,13 +9,20 @@
         <p class="summary">{{ T "changelog_intro" (dict "tag" $k.source.tag) | safeHTML }}</p>
       </header>
       <div class="releases">
-        {{- range $k.changelog }}
-        <section class="release" lang="ko">
+        {{- /* The newest release in full; earlier ones by their introduction, or by their
+               section headings when a release has no introduction. */}}
+        {{- range $i, $e := $k.changelog }}
+        <section class="release" lang="en">
           <div>
             <h2>{{ .version }}</h2>
             <time datetime="{{ .date }}">{{ .date }}</time>
           </div>
-          <ul>{{ range .headings }}<li>{{ . | $.RenderString }}</li>{{ end }}</ul>
+          {{- $text := cond (eq $i 0) .notes .intro }}
+          {{- with $text }}
+          <div class="prose">{{ . | $.RenderString (dict "display" "block") }}</div>
+          {{- else }}
+          <ul>{{ range $e.headings }}<li>{{ . | $.RenderString }}</li>{{ end }}</ul>
+          {{- end }}
         </section>
         {{- end }}
       </div>

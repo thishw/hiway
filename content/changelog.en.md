@@ -1,5 +1,5 @@
 ---
 title: "Changelog"
 layout: "changelog"
-description: "Recent hiway-kit releases, generated from CHANGELOG.md of the latest release tag."
+description: "What changed in recent hiway-kit releases: new skills, fixes, and steps to take after updating in Claude Code, Codex and Antigravity."
 ---

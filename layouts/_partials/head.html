@@ -73,7 +73,7 @@
 </script>
 <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-{{- $needPretendard := or (eq site.Language.Lang "ko") (eq .Layout "changelog") }}
+{{- $needPretendard := eq site.Language.Lang "ko" }}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 {{- if $needPretendard }}
   {{- $css = slice (resources.Get "css/pretendard.css") (resources.Get "css/main.css") | resources.Concat "css/site-ko.css" | minify | fingerprint }}

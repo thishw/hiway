@@ -173,19 +173,44 @@ CHANGELOG_HEAD = re.compile(
 )
 
 
-def parse_changelog(text: str, limit: int = CHANGELOG_ENTRIES) -> list[dict]:
-    """Newest ``limit`` entries: version, date and their ``###`` headings."""
+# Repository-relative Markdown links, e.g. ``](docs/harnesses.md#x)``.
+RELATIVE_LINK = re.compile(r"\]\((?![A-Za-z][A-Za-z0-9+.-]*:|#|/)([^)\s]+)\)")
+
+
+def parse_changelog(text: str, limit: int = CHANGELOG_ENTRIES, tag: str | None = None) -> list[dict]:
+    """Newest ``limit`` entries: version, date, ``###`` headings, intro and full notes.
+
+    ``intro`` is the Markdown before the first ``###`` ("" when a release has none) and
+    ``notes`` is the whole entry. With ``tag``, links relative to the kit repository are
+    pointed at that tag, because they would be dead links on this site.
+    """
     entries: list[dict] = []
     current = None
+    body: list[str] = []
+
+    def close() -> None:
+        if current is None:
+            return
+        notes = "\n".join(body).strip()
+        if tag:
+            notes = RELATIVE_LINK.sub(rf"](https://github.com/{REPO}/blob/{tag}/\1)", notes)
+        current["intro"] = re.split(r"^### ", notes, maxsplit=1, flags=re.M)[0].strip()
+        current["notes"] = notes
+
     for line in text.splitlines():
         m = CHANGELOG_HEAD.match(line)
         if m:
+            close()
             if len(entries) == limit:
-                break
+                return entries
             current = {"version": m.group(1), "date": m.group(2), "headings": []}
+            body = []
             entries.append(current)
-        elif current is not None and line.startswith("### "):
-            current["headings"].append(line[4:].strip())
+        elif current is not None:
+            body.append(line)
+            if line.startswith("### "):
+                current["headings"].append(line[4:].strip())
+    close()
     return entries
 
 
@@ -218,7 +243,7 @@ def collect(root: Path, source: dict) -> dict:
         "source": source,
         "version": plugin_version(root),
         "counts": count_actuals(root),
-        "changelog": parse_changelog(read_text(root, "CHANGELOG.md")),
+        "changelog": parse_changelog(read_text(root, "CHANGELOG.md"), tag=source["tag"] if source.get("mode") == "tag" else None),
         "privacy": parse_privacy(read_text(root, "PRIVACY.md")),
     }
 
@@ -266,6 +291,10 @@ def validate(facts: dict) -> None:
         need(
             isinstance(e.get("headings"), list) and all(isinstance(h, str) for h in e["headings"]),
             f"changelog headings must be a list of strings ({e.get('version')!r})",
+        )
+        need(
+            isinstance(e.get("intro"), str) and isinstance(e.get("notes"), str),
+            f"changelog intro and notes must be strings ({e.get('version')!r})",
         )
         need(
             bool(SEMVER_RE.match(e.get("version", ""))),
