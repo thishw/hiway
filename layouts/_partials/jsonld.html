@@ -9,7 +9,7 @@
 {{- $siteID := printf "%s#website" site.Home.Permalink -}}
 {{- $org := dict "@type" "Organization" "@id" $orgID "name" "hiway-kit" "url" $root
     "logo" (dict "@type" "ImageObject" "url" ("apple-touch-icon.png" | absURL) "width" 180 "height" 180)
-    "sameAs" (slice site.Params.repo) -}}
+    "sameAs" (slice site.Params.repo site.Params.openai_directory) -}}
 {{- $orgRef := dict "@id" $orgID -}}
 {{- $blocks := slice -}}
 

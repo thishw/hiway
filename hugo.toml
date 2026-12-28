@@ -21,6 +21,7 @@ timeZone = "Asia/Seoul"
   repo = "https://github.com/This-HW/hiway-kit"
   site_repo = "https://github.com/thishw/hiway"
   marketplace = "This-HW/hiway-kit"
+  openai_directory = "https://chatgpt.com/plugins/plugins_6abc67995c388191977668e2923ed962"
 
 [outputs]
   home = ["html", "rss", "llms"]

@@ -122,7 +122,7 @@ install:
     after: "Plugins install at user scope, so this changes every session on the machine, including ones already running. Install when no long task is in flight. From the repository marketplace, update with `/plugin marketplace update hiway-kit`."
   others:
     - title: "Codex"
-      body: "Add the GitHub repository as a plugin marketplace in Codex, then approve the hooks. [Steps](/docs/getting-started/#codex)."
+      body: "Add the GitHub repository as a plugin marketplace in Codex, then approve the hooks. [Steps](/docs/getting-started/#codex). The kit is also in [OpenAI's plugin directory](https://chatgpt.com/plugins/plugins_6abc67995c388191977668e2923ed962), with the skills only: no hooks and no agents."
     - title: "Antigravity"
       body: "Install straight from the GitHub repository, or validate and install `plugins/common` from a local clone. [Steps](/docs/getting-started/#antigravity)."
 
